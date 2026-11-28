@@ -164,9 +164,6 @@
       </nav>
       <div class="flex items-center gap-3 sm:gap-space-md">
         <a class="inline-flex items-center justify-center px-4 sm:px-6 py-2.5 rounded bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary shadow-[0_2px_12px_rgba(197,168,128,0.25)] transition-all duration-300" href="#rsvp">RSVP</a>
-        <div class="hidden sm:flex w-8 h-8 rounded-full bg-primary items-center justify-center shadow-sm" aria-hidden="true">
-          <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
-        </div>
         <button class="xl:hidden w-10 h-10 rounded-full bg-surface-container-low text-on-surface flex items-center justify-center" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
           <span class="material-symbols-outlined text-[22px]" id="menu-icon">menu</span>
           <span class="sr-only">Menu</span>
@@ -308,8 +305,10 @@
                 <span class="font-label-caps text-label-caps uppercase tracking-widest text-primary">Ambient Wedding Soundtrack</span>
                 <span class="px-2 py-0.5 rounded-full bg-tertiary-container/30 text-on-tertiary-container font-label-caps text-[9px] uppercase tracking-wider">Hi-Fi</span>
               </div>
-              <p class="font-title-md text-title-md text-on-surface mt-0.5">Claire de Lune <span class="text-sm font-normal italic text-on-surface-variant">(Acoustic Guitar &amp; Cello Reimagined)</span></p>
-              <p class="font-body-sm text-body-sm text-on-surface-variant font-light">L'Orchestre Romantique • Master Recording for Villa Bellissima</p>
+              <p class="font-title-md text-title-md text-on-surface mt-0.5">Clair de Lune <span class="text-sm font-normal italic text-on-surface-variant">(Piano Solo)</span></p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant font-light">
+                <a class="underline underline-offset-2 hover:text-primary" href="https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg" target="_blank" rel="noopener noreferrer">Piano performance by Laurens Goedhart · CC BY 3.0</a>
+              </p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-4 sm:gap-6 w-full lg:w-auto justify-end">
@@ -339,6 +338,9 @@
             </div>
           </div>
         </div>
+        <audio id="wedding-audio" preload="none">
+          <source src="https://upload.wikimedia.org/wikipedia/commons/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg" type="audio/ogg"/>
+        </audio>
         <p class="sr-only" id="player-status" aria-live="polite"></p>
       </section>
 
@@ -895,8 +897,8 @@
       <span class="material-symbols-outlined text-[20px]" id="mini-play-icon">play_arrow</span>
     </button>
     <div class="flex flex-col pr-1 min-w-0">
-      <span class="font-label-caps text-label-caps text-primary uppercase">Acoustic Serenade</span>
-      <span class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-[130px]">Claire de Lune - Harp</span>
+      <span class="font-label-caps text-label-caps text-primary uppercase">Wedding Soundtrack</span>
+      <span class="font-body-sm text-body-sm text-on-surface-variant truncate max-w-[130px]">Clair de Lune - Piano</span>
     </div>
     <button class="text-on-surface-variant hover:text-primary ml-auto" id="mini-mute" type="button" aria-label="Mute">
       <span class="material-symbols-outlined text-[18px]" id="mini-volume-icon">volume_up</span>

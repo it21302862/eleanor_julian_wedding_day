@@ -104,14 +104,19 @@
   const chimesBtn = document.getElementById("chimes-toggle");
   const chimesLabel = document.getElementById("chimes-label");
   const status = document.getElementById("player-status");
+  const audio = document.getElementById("wedding-audio");
 
   function paintVolume() {
     const shown = muted ? 0 : volume;
+    audio.volume = volume / 100;
+    audio.muted = muted;
     volumeFill.style.width = shown + "%";
     volumeTrack.setAttribute("aria-valuenow", String(Math.round(shown)));
     const icon = shown === 0 ? "volume_off" : "volume_up";
     volumeIcon.textContent = icon;
     miniVolumeIcon.textContent = icon;
+    muteToggle.setAttribute("aria-label", shown === 0 ? "Unmute" : "Mute");
+    miniMute.setAttribute("aria-label", shown === 0 ? "Unmute" : "Mute");
   }
 
   function setPlaying(next) {
@@ -128,8 +133,27 @@
     status.textContent = playing ? "Soundtrack playing." : "Soundtrack paused.";
   }
 
-  playBtn.addEventListener("click", function () { setPlaying(!playing); });
-  miniPlay.addEventListener("click", function () { setPlaying(!playing); });
+  function togglePlayback() {
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    audio.play().catch(function () {
+      status.textContent = "Unable to play the soundtrack. Please try again.";
+    });
+  }
+
+  audio.addEventListener("play", function () { setPlaying(true); });
+  audio.addEventListener("pause", function () { setPlaying(false); });
+  audio.addEventListener("ended", function () { setPlaying(false); });
+  audio.addEventListener("error", function () {
+    setPlaying(false);
+    status.textContent = "The soundtrack could not be loaded. Please try again later.";
+  });
+
+  playBtn.addEventListener("click", togglePlayback);
+  miniPlay.addEventListener("click", togglePlayback);
 
   const miniPlayer = document.getElementById("mini-player");
   const soundtrack = document.querySelector('[aria-label="Wedding soundtrack"]');
@@ -159,6 +183,7 @@
   }
 
   function toggleMute() {
+    if (muted && volume === 0) volume = 75;
     muted = !muted;
     paintVolume();
     status.textContent = muted ? "Sound muted." : "Sound restored.";
@@ -203,6 +228,8 @@
       ? "Soft garden chimes and acoustic piano ambience engaged."
       : "Chimes blend turned off.";
   });
+
+  paintVolume();
 })();
 
 (function () {
